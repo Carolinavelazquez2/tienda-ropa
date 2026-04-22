@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pawky — Moda para tu mejor amigo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css">
+  
+</head>
+<body>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menú de navegación">
+    <a href="#" onclick="closeMobileMenu()">Inicio</a>
+    <a href="#productos" onclick="closeMobileMenu()">Perros</a>
+    <a href="#productos" onclick="closeMobileMenu()">Gatos</a>
+    <a href="#ofertas" onclick="closeMobileMenu()">Ofertas</a>
+    <a href="#footer" onclick="closeMobileMenu()">Nosotros</a>
+  </div>
+
+  <!-- BANNER TOP -->
+  <div class="banner-top">🐾 Envío gratis en pedidos +30€ — Solo hoy</div>
+
+  <!-- NAVBAR -->
+  <nav role="navigation" aria-label="Navegación principal">
+    <a class="nav-logo" href="#" aria-label="Pawky — Inicio">
+      <svg width="136" height="40" viewBox="0 0 130 40" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="11" cy="28" rx="7" ry="5.5" fill="#D81B60"/>
+  <ellipse cx="2"  cy="18" rx="4"  ry="5"   fill="#D81B60"/>
+  <ellipse cx="11" cy="13" rx="4"  ry="5"   fill="#D81B60"/>
+  <ellipse cx="20" cy="18" rx="4"  ry="5"   fill="#D81B60"/>
+  <ellipse cx="24" cy="25" rx="3.5" ry="4.5" fill="#D81B60"/>
+
+  <!-- Huella azul (más separada de la rosa) -->
+  <ellipse cx="40" cy="30" rx="6"  ry="5"   fill="#00BCD4"/>
+  <ellipse cx="32" cy="21" rx="3.5" ry="4.5" fill="#00BCD4"/>
+  <ellipse cx="40" cy="18" rx="3.5" ry="4.5" fill="#00BCD4"/>
+  <ellipse cx="48" cy="21" rx="3.5" ry="4.5" fill="#00BCD4"/>
+  <ellipse cx="32" cy="15" rx="1.5" ry="1.8" fill="#00BCD4"/>
+  <ellipse cx="40" cy="12" rx="1.5" ry="1.8" fill="#00BCD4"/>
+  <ellipse cx="48" cy="15" rx="1.5" ry="1.8" fill="#00BCD4"/>
+        <text x="52" y="32" font-family="'Fredoka One', cursive" font-size="26" fill="#D81B60">Pawky</text>
+      </svg>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#productos">Perros</a></li>
+      <li><a href="#productos">Gatos</a></li>
+      <li><a href="#ofertas">Ofertas</a></li>
+      <li><a href="#footer">Nosotros</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-icon-btn" aria-label="Buscar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="nav-icon-btn" id="cartBtn" aria-label="Carrito de compra" style="position:relative">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-count hidden" id="cartCount" aria-label="artículos en carrito">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Sección principal">
+    <div class="hero-content">
+      <span class="hero-badge">✨ Nueva colección 2025</span>
+      <h1>Moda para tu<br>mejor amigo</h1>
+      <p>Ropa y accesorios únicos para perros y gatos. Diseñados con amor, estilo y mucha diversión.</p>
+      <div class="hero-btns">
+        <a href="#productos" class="btn-primary">Ver colección</a>
+        <a href="#ofertas" class="btn-outline">Ofertas del día</a>
+      </div>
+    </div>
+    <div class="hero-image" aria-hidden="true">
+    <div class="circle1"></div>
+<div class="circle2"></div>
+<div class="spin-wrap">
+  <img src="img/perrito.png" alt="Perrito Pawky" class="hero-pet pet1" />
+  <img src="img/gatito.png"  alt="Gatito Pawky"  class="hero-pet pet2" />
+</div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar" aria-label="Datos de la tienda">
+    <div class="stat-item reveal">
+      <span class="stat-num" data-target="4800">0</span>
+      <span class="stat-label">Clientes felices</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <span class="stat-num" data-target="120">0</span>
+      <span class="stat-label">Productos</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <span class="stat-num" data-target="98">0</span>
+      <span class="stat-label">% satisfacción</span>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <span class="stat-num" data-target="24">0</span>
+      <span class="stat-label">h envío exprés</span>
+    </div>
+  </div>
+
+  <!-- CATEGORÍAS -->
+  <section class="categorias" aria-labelledby="cats-title">
+    <h2 class="section-title reveal" id="cats-title">Compra por categoría</h2>
+    <div class="cats-grid">
+      <a href="#productos" class="cat-card amarillo reveal" onclick="filterProducts('perro')">
+        <div class="cat-icon">🐶</div>
+        <p>Ropa perros</p>
+      </a>
+      <a href="#productos" class="cat-card turquesa reveal reveal-delay-1" onclick="filterProducts('gato')">
+        <div class="cat-icon">🐱</div>
+        <p>Ropa gatos</p>
+      </a>
+      <a href="#productos" class="cat-card naranja reveal reveal-delay-2" onclick="filterProducts('accesorios')">
+        <div class="cat-icon">🎀</div>
+        <p>Accesorios</p>
+      </a>
+      <a href="#productos" class="cat-card magenta reveal reveal-delay-3" onclick="filterProducts('oferta')">
+        <div class="cat-icon">⭐</div>
+        <p>Ofertas</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- PRODUCTOS -->
+  <section class="productos" id="productos" aria-labelledby="prod-title">
+    <h2 class="section-title reveal" id="prod-title">Más vendidos</h2>
+
+    <div class="filtros reveal" role="group" aria-label="Filtrar productos">
+      <button class="filtro-btn active" data-filter="todos" onclick="setFilter(this,'todos')">Todos</button>
+      <button class="filtro-btn" data-filter="perro" onclick="setFilter(this,'perro')">Perros</button>
+      <button class="filtro-btn" data-filter="gato" onclick="setFilter(this,'gato')">Gatos</button>
+      <button class="filtro-btn" data-filter="accesorios" onclick="setFilter(this,'accesorios')">Accesorios</button>
+      <button class="filtro-btn" data-filter="oferta" onclick="setFilter(this,'oferta')">Ofertas</button>
+    </div>
+
+    <div class="productos-grid" id="productosGrid">
+
+      <div class="producto-card borde-amarillo reveal" data-category="perro">
+        <div class="producto-img bg-amarillo">
+          <span class="badge-prod badge-top">Top</span>
+          <button class="btn-wish" onclick="toggleWish(this)" aria-label="Guardar en favoritos">🤍</button>
+          <img src="img/abrigopolarperro.jpg" alt="Abrigo polar perro"/>
+        </div>
+        <div class="producto-info">
+          <h3>Abrigo polar perro</h3>
+          <p class="tallas">Tallas XS — XL</p>
+          <div class="producto-footer">
+            <span class="precio">24,99€</span>
+            <button class="add-btn" onclick="addToCart(this, 'Abrigo polar perro')" aria-label="Añadir Abrigo polar perro al carrito">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto-card borde-turquesa reveal reveal-delay-1" data-category="gato">
+        <div class="producto-img bg-turquesa">
+          <span class="badge-prod badge-nuevo">Nuevo</span>
+          <button class="btn-wish" onclick="toggleWish(this)" aria-label="Guardar en favoritos">🤍</button>
+          <img src="img/jerseygatorayas.jpg" alt="Jersey gato rayas" class="img-recortada" />
+        </div>
+        <div class="producto-info">
+          <h3>Jersey gato rayas</h3>
+          <p class="tallas">Tallas S — L</p>
+          <div class="producto-footer">
+            <span class="precio">18,50€</span>
+            <button class="add-btn" onclick="addToCart(this, 'Jersey gato rayas')" aria-label="Añadir Jersey gato rayas al carrito">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto-card borde-naranja reveal reveal-delay-2" data-category="accesorios oferta">
+        <div class="producto-img bg-naranja">
+          <span class="badge-prod badge-oferta">-20%</span>
+          <button class="btn-wish" onclick="toggleWish(this)" aria-label="Guardar en favoritos">🤍</button>
+          <img src="img/collarconlazoperro.jpg" alt="collar con lazo perro " class="img-producto3" />
+        </div>
+        <div class="producto-info">
+          <h3>Collar con lazo perro</h3>
+          <p class="tallas">Varios colores</p>
+          <div class="producto-footer">
+            <div>
+              <span class="precio-original">12,99€</span>
+              <span class="precio">9,99€</span>
+            </div>
+            <button class="add-btn" onclick="addToCart(this, 'Collar con lazo')" aria-label="Añadir Collar con lazo al carrito">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto-card borde-magenta reveal reveal-delay-3" data-category="gato oferta">
+        <div class="producto-img bg-magenta">
+          <span class="badge-prod badge-nuevo">Nuevo</span>
+          <button class="btn-wish" onclick="toggleWish(this)" aria-label="Guardar en favoritos">🤍</button>
+          <img src="img/sudaderagato.jpg" alt="sudadera gato jersey"/>
+        </div>
+        <div class="producto-info">
+          <h3>Sudadera gato invierno</h3>
+          <p class="tallas">Tallas XS — M</p>
+          <div class="producto-footer">
+            <span class="precio">21,00€</span>
+            <button class="add-btn" onclick="addToCart(this, 'Sudadera gato invierno')" aria-label="Añadir Sudadera gato invierno al carrito">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto-card borde-amarillo reveal" data-category="perro accesorios">
+        <div class="producto-img bg-amarillo">
+          <button class="btn-wish" onclick="toggleWish(this)" aria-label="Guardar en favoritos">🤍</button>
+          <img src="img/arnespaseo.jpg" alt="Arnés paseo premium"/>
+        </div>
+        <div class="producto-info">
+          <h3>Arnés paseo premium</h3>
+          <p class="tallas">Tallas S — XL</p>
+          <div class="producto-footer">
+            <span class="precio">32,00€</span>
+            <button class="add-btn" onclick="addToCart(this, 'Arnés paseo premium')" aria-label="Añadir Arnés al carrito">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="producto-card borde-turquesa reveal reveal-delay-1" data-category="gato accesorios oferta">
+        <div class="producto-img bg-turquesa">
+          <span class="badge-prod badge-oferta">-30%</span>
+          <button class="btn-wish" onclick="toggleWish(this)" aria-label="Guardar en favoritos">🤍</button>
+          <img src="img/camanubegato.jpg" alt="Cama nube gato"/>
+        </div>
+        <div class="producto-info">
+          <h3>Cama nube gato</h3>
+          <p class="tallas">Talla única</p>
+          <div class="producto-footer">
+            <div>
+              <span class="precio-original">34,99€</span>
+              <span class="precio">24,50€</span>
+            </div>
+            <button class="add-btn" onclick="addToCart(this, 'Cama nube gato')" aria-label="Añadir Cama nube al carrito">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BANNER CAMPAÑA -->
+  <section class="banner-campana reveal" id="ofertas" aria-label="Campaña de invierno">
+    <div class="banner-campana-img" aria-hidden="true">🐕‍🦺</div>
+    <div class="banner-campana-content">
+      <h2>Colección de invierno</h2>
+      <p>Abriga a tu mascota con estilo. Nuevos modelos disponibles ahora con envío exprés en 24h. Porque tu mejor amigo merece lo mejor.</p>
+      <a href="#productos" class="btn-amarillo">Ver colección</a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="testimonios" aria-labelledby="test-title">
+    <h2 class="section-title reveal" id="test-title">Lo que dicen nuestros clientes</h2>
+    <div class="testimonios-grid">
+      <div class="testimonio-card amarillo reveal">
+        <div class="testimonio-header">
+          <div class="testimonio-avatar" aria-hidden="true">L</div>
+          <div>
+            <p class="testimonio-nombre">Laura M.</p>
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+          </div>
+        </div>
+        <p class="testimonio-texto">"A mi perro le encanta su nuevo abrigo. ¡Queda monísimo y la calidad es increíble!"</p>
+      </div>
+      <div class="testimonio-card turquesa reveal reveal-delay-1">
+        <div class="testimonio-header">
+          <div class="testimonio-avatar" aria-hidden="true">C</div>
+          <div>
+            <p class="testimonio-nombre">Carlos R.</p>
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+          </div>
+        </div>
+        <p class="testimonio-texto">"Calidad increíble y envío rapidísimo. Ya hemos comprado tres veces. Muy recomendable."</p>
+      </div>
+      <div class="testimonio-card naranja reveal reveal-delay-2">
+        <div class="testimonio-header">
+          <div class="testimonio-avatar" aria-hidden="true">A</div>
+          <div>
+            <p class="testimonio-nombre">Ana P.</p>
+            <p class="estrellas" aria-label="5 de 5 estrellas">★★★★★</p>
+          </div>
+        </div>
+        <p class="testimonio-texto">"El jersey de mi gata es adorable. Ya hemos repetido compra y seguiremos haciéndolo."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter" aria-labelledby="nl-title">
+    <div class="newsletter-texto">
+      <h2 id="nl-title">¡Únete a la familia Pawky!</h2>
+      <p>Novedades, descuentos exclusivos y muchos consejos para tu mascota.</p>
+    </div>
+    <form class="newsletter-form" onsubmit="handleNewsletter(event)" novalidate>
+      <input type="email" placeholder="tu@email.com" aria-label="Introduce tu email" required id="nlEmail"/>
+      <button class="btn-primary" type="submit">Suscribirme</button>
+    </form>
+  </section>
+
+  <!-- FOOTER MEJORADO -->
+  <footer id="footer" role="contentinfo">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-logo">🐾 Pawky</span>
+        <p>Moda y accesorios para mascotas diseñados con amor y mucho estilo.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+          <a href="#" class="social-btn" aria-label="TikTok">🎵</a>
+          <a href="#" class="social-btn" aria-label="Facebook">👍</a>
+          <a href="#" class="social-btn" aria-label="Pinterest">📌</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Tienda</h4>
+        <ul>
+          <li><a href="#">Ropa perros</a></li>
+          <li><a href="#">Ropa gatos</a></li>
+          <li><a href="#">Accesorios</a></li>
+          <li><a href="#">Ofertas</a></li>
+          <li><a href="#">Novedades</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ayuda</h4>
+        <ul>
+          <li><a href="#">Guía de tallas</a></li>
+          <li><a href="#">Envíos</a></li>
+          <li><a href="#">Devoluciones</a></li>
+          <li><a href="#">Contacto</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#">Sobre nosotros</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Privacidad</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Pawky. Todos los derechos reservados.</span>
+      <div class="footer-payments" aria-label="Métodos de pago aceptados">
+        <span class="payment-badge">VISA</span>
+        <span class="payment-badge">MC</span>
+        <span class="payment-badge">PAYPAL</span>
+        <span class="payment-badge">BIZUM</span>
+      </div>
+    </div>
+  </footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
